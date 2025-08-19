@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Base Grill - Restaurant & Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+        
+        .header-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .header-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);
+        }
+        
+        .hero-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .hero-hover:hover {
+            transform: scale(1.01);
+        }
+        
+        .food-card {
+            transition: all 0.3s ease;
+            overflow: visible;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+            z-index: 10;
+        }
+        
+        .food-image {
+            transition: transform 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .food-card:hover .food-image {
+            transform: scale(1.3) translateY(-10px);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .slider-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .slider-track {
+            display: inline-flex;
+            animation: slide 30s linear infinite;
+        }
+        
+        .slider-item {
+            flex-shrink: 0;
+            margin-right: 2rem;
+        }
+        
+        .section-padding {
+            padding: 3rem 0;
+        }
+        
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="bg-blue-900 text-white shadow-lg header-hover sticky top-0 z-50">
+        <div class="container-custom">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=40&h=40&fit=crop&crop=center" 
+                         alt="Delicious Bites Logo" class="w-10 h-10 rounded-full object-cover border-2 border-white">
+                    <h1 class="text-xl font-bold cursor-pointer hover:text-blue-200 transition-colors" onclick="location.reload()">City Base Grill</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" onclick="showSection('home')" class="hover:text-blue-200 transition-colors cursor-pointer">Home</a>
+                    <a href="#menu" onclick="showSection('menu')" class="hover:text-blue-200 transition-colors cursor-pointer">Menu</a>
+                    <a href="#about" onclick="showSection('about')" class="hover:text-blue-200 transition-colors cursor-pointer">About</a>
+                    <a href="#contact" onclick="showSection('contact')" class="hover:text-blue-200 transition-colors cursor-pointer">Contact</a>
+                </nav>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-blue-200 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <span id="cart-count" onclick="toggleCart()" class="bg-white text-blue-900 px-3 py-1 rounded-full text-sm font-medium cursor-pointer hover:bg-blue-50 transition-colors">0 items</span>
+                    <button onclick="toggleCart()" class="btn-primary text-white px-4 py-2 rounded-lg font-medium transform hover:scale-105 glow-effect">
+                        🛒 Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-blue-800 hidden">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" onclick="showSection('home'); toggleMobileMenu()" class="block py-2 hover:text-blue-200 transition-colors">Home</a>
+                <a href="#menu" onclick="showSection('menu'); toggleMobileMenu()" class="block py-2 hover:text-blue-200 transition-colors">Menu</a>
+                <a href="#about" onclick="showSection('about'); toggleMobileMenu()" class="block py-2 hover:text-blue-200 transition-colors">About</a>
+                <a href="#contact" onclick="showSection('contact'); toggleMobileMenu()" class="block py-2 hover:text-blue-200 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home-section" class="relative text-white section-padding hero-hover overflow-hidden">
+        <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-blue-900 bg-opacity-70"></div>
+        <div class="container-custom text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in gradient-text">Fresh Food, <span class="text-white">Fast Delivery</span></h2>
+            <p class="text-lg mb-8 opacity-90 fade-in">Order your favorite meals and get them delivered hot to your doorstep</p>
+            <div class="flex justify-center space-x-4 mb-6">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=80&h=80&fit=crop&crop=center" 
+                     alt="Pizza" class="w-16 h-16 rounded-full object-cover border-3 border-white shadow-lg floating">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=80&h=80&fit=crop&crop=center" 
+                     alt="Burger" class="w-16 h-16 rounded-full object-cover border-3 border-white shadow-lg floating" style="animation-delay: 0.5s;">
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=80&h=80&fit=crop&crop=center" 
+                     alt="Pasta" class="w-16 h-16 rounded-full object-cover border-3 border-white shadow-lg floating" style="animation-delay: 1s;">
+            </div>
+            <button onclick="showSection('menu')" class="bg-white text-blue-900 px-8 py-4 rounded-lg hover:bg-blue-50 transition-all duration-300 font-semibold bounce-in transform hover:scale-105 shadow-lg hover:shadow-xl">
+                🍽️ View Menu
+            </button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="section-padding bg-gray-50 hidden">
+        <div class="container-custom">
+            <h3 class="text-3xl font-bold text-center mb-4 text-blue-900 gradient-text">🍽️ Our Delicious Menu</h3>
+            <p class="text-center text-gray-600 mb-8">Freshly prepared with love and the finest ingredients</p>
+            
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="filterMenu('all')" class="filter-btn active bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium">
+                    All Items
+                </button>
+                <button onclick="filterMenu('Pizza')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🍕 Pizza
+                </button>
+                <button onclick="filterMenu('Burgers')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🍔 Burgers
+                </button>
+                <button onclick="filterMenu('Nigerian')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🇳🇬 Nigerian
+                </button>
+                <button onclick="filterMenu('Shawarma')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🌯 Shawarma
+                </button>
+                <button onclick="filterMenu('Pasta')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🍝 Pasta
+                </button>
+                <button onclick="filterMenu('Grilled')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🔥 Grilled
+                </button>
+                <button onclick="filterMenu('Drinks')" class="filter-btn bg-white text-blue-900 border border-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium">
+                    🥤 Drinks
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-items">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="section-padding hidden">
+        <div class="container-custom">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-900 gradient-text">🏪 About City Base Grill</h3>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=400&fit=crop&crop=center" 
+                             alt="Restaurant Interior" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-semibold text-blue-900">📖 Our Story</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Founded in 2020, City Base Grill has been serving the community with fresh, 
+                            high-quality meals prepared by our experienced chefs. We believe in using only 
+                            the finest ingredients to create memorable dining experiences.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Our fast delivery service ensures that you can enjoy restaurant-quality food 
+                            in the comfort of your home. We're committed to excellence in both taste and service.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <div class="text-3xl mb-3">⏰</div>
+                        <h5 class="font-semibold text-blue-900 mb-2">Fast Delivery</h5>
+                        <p class="text-gray-600 text-sm">Average delivery time: 25-35 minutes</p>
+                    </div>
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <div class="text-3xl mb-3">👨‍🍳</div>
+                        <h5 class="font-semibold text-blue-900 mb-2">Expert Chefs</h5>
+                        <p class="text-gray-600 text-sm">Experienced culinary professionals</p>
+                    </div>
+                    <div class="text-center p-6 bg-blue-50 rounded-lg">
+                        <div class="text-3xl mb-3">🥗</div>
+                        <h5 class="font-semibold text-blue-900 mb-2">Fresh Ingredients</h5>
+                        <p class="text-gray-600 text-sm">Sourced daily from local suppliers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-blue-900">🛒 Your Cart</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+            </div>
+            <div id="cart-items" class="mb-4">
+                <!-- Cart items will be populated here -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-semibold">Total: ₦<span id="cart-total">0</span></span>
+                </div>
+                <button onclick="proceedToCheckout()" class="w-full btn-primary text-white py-3 rounded-lg font-semibold transform hover:scale-105">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-blue-900">📋 Checkout</h3>
+                <button onclick="closeCheckout()" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+            </div>
+            <form id="checkout-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Delivery Address</label>
+                    <textarea required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" value="bank-transfer" class="mr-2" onchange="togglePaymentDetails()">
+                            <span class="text-sm">🏦 Bank Transfer</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" value="pay-on-delivery" class="mr-2" checked onchange="togglePaymentDetails()">
+                            <span class="text-sm">💵 Pay on Delivery</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="bank-details" class="bg-blue-50 p-4 rounded-lg hidden">
+                    <h5 class="font-semibold text-blue-900 mb-2">Bank Transfer Details:</h5>
+                    <div class="text-sm space-y-1">
+                        <p><strong>Bank:</strong> First Bank of Nigeria</p>
+                        <p><strong>Account Name:</strong> City Base Grill Ltd</p>
+                        <p><strong>Account Number:</strong> 2087654321</p>
+                        <p><strong>Sort Code:</strong> 011-152-003</p>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload Payment Receipt <span class="text-red-500">*</span></label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-400 transition-colors">
+                            <input type="file" id="receipt-upload" accept="image/*,.pdf" class="hidden" onchange="handleReceiptUpload(event)">
+                            <div id="upload-area" onclick="document.getElementById('receipt-upload').click()" class="cursor-pointer">
+                                <div class="text-gray-400 mb-2">📄</div>
+                                <p class="text-sm text-gray-600">Click to upload receipt</p>
+                                <p class="text-xs text-gray-400">PNG, JPG or PDF (Max 5MB)</p>
+                            </div>
+                            <div id="receipt-preview" class="hidden">
+                                <div class="flex items-center justify-center space-x-2">
+                                    <span class="text-green-600">✓</span>
+                                    <span id="receipt-name" class="text-sm text-gray-700"></span>
+                                    <button type="button" onclick="removeReceipt()" class="text-red-500 hover:text-red-700 text-sm">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t pt-4">
+                    <h4 class="font-semibold mb-2">Order Summary:</h4>
+                    <div id="checkout-summary" class="text-sm space-y-1 mb-2">
+                        <!-- Order summary will be populated here -->
+                    </div>
+                    <div class="font-semibold">Total: ₦<span id="checkout-total">0</span></div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    🚚 Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="rider-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full mx-4">
+            <div id="assigned-rider" class="mb-4">
+                <!-- Order confirmation info will be populated here -->
+            </div>
+            <button onclick="closeRiderModal()" class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition-colors">
+                Got it, thanks!
+            </button>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-blue-900">💬 Customer Review</h3>
+                <button onclick="closeReviewModal()" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+            </div>
+            <div id="review-content" class="mb-4">
+                <!-- Review content will be populated here -->
+            </div>
+            <button onclick="closeReviewModal()" class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Food Detail Modal -->
+    <div id="food-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+            <div id="food-detail-content">
+                <!-- Food detail content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section-padding bg-gray-50 hidden">
+        <div class="container-custom">
+            <div class="max-w-6xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-900 gradient-text">📞 Contact Us</h3>
+                
+
+
+                <!-- Contact Info Tab -->
+                <div id="contact-info-tab" class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="text-lg font-semibold text-blue-900 mb-4">Get in Touch</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-blue-900">📍</span>
+                                    <span class="text-gray-600">123 Food Street, Lagos, Nigeria</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-blue-900">📞</span>
+                                    <span class="text-gray-600">+234 801 234 5678</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-blue-900">✉️</span>
+                                    <span class="text-gray-600">info@deliciousbites.ng</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-blue-900">🕒</span>
+                                    <span class="text-gray-600">Daily: 9:00 AM - 11:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="text-lg font-semibold text-blue-900 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-blue-900 text-white p-2 rounded-lg hover:bg-blue-800 transition-colors">Facebook</a>
+                                <a href="#" class="bg-blue-900 text-white p-2 rounded-lg hover:bg-blue-800 transition-colors">Instagram</a>
+                                <a href="#" class="bg-blue-900 text-white p-2 rounded-lg hover:bg-blue-800 transition-colors">Twitter</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-lg font-semibold text-blue-900 mb-4">Send us a Message</h4>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                                <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+234 xxx xxx xxxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <select required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="order">Order Issue</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="suggestion">Suggestion</option>
+                                    <option value="partnership">Partnership</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea required rows="4" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-900 text-white py-3 rounded-lg hover:bg-blue-800 transition-colors font-semibold">
+                                📧 Send Message
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Testimonials Section -->
+    <section class="relative py-16 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=600&fit=crop&crop=center" 
+                 alt="Restaurant Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-blue-900 bg-opacity-85"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 container-custom text-white">
+            <div class="text-center mb-8">
+                <h4 class="text-2xl font-bold mb-3">💬 Our Happy Customers</h4>
+                <p class="text-blue-200 text-lg">See what people are saying about us</p>
+            </div>
+            <div class="slider-container">
+                <div class="slider-track">
+                    <!-- First set of testimonials -->
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('John Adebayo', '⭐⭐⭐⭐⭐', 'Amazing food quality and super fast delivery! The pizza was still hot when it arrived. I ordered the Margherita pizza last night and it exceeded my expectations. The crust was perfectly crispy, the cheese was fresh, and the basil added the perfect touch. The delivery guy was also very polite and professional. Will definitely order again!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">John Adebayo</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Amazing food quality and super fast delivery! The pizza was still hot when it arrived..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Sarah Okonkwo', '⭐⭐⭐⭐⭐', 'Best restaurant in Lagos! Their pasta is absolutely delicious and the service is excellent. I have been a regular customer for over a year now and they never disappoint. The seafood pasta is my favorite - fresh ingredients, perfect seasoning, and generous portions. The staff is always friendly and the delivery is consistently fast. Highly recommend to anyone looking for quality food!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Sarah Okonkwo</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Best restaurant in Lagos! Their pasta is absolutely delicious and the service is excellent..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Michael Eze', '⭐⭐⭐⭐⭐', 'I order from here weekly. The burgers are fantastic and delivery is always on time! As a busy professional, I rely on City Base Grill for my lunch breaks. The classic burger is my go-to - juicy patty, fresh vegetables, and the perfect amount of sauce. The consistency in quality and timing is what keeps me coming back. Never had a bad experience!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Michael Eze</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"I order from here weekly. The burgers are fantastic and delivery is always on time..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Grace Okoro', '⭐⭐⭐⭐⭐', 'Fresh ingredients, great taste, and reasonable prices. Highly recommend! I discovered this restaurant through a friend and it has become my family favorite. The jollof rice is authentic and reminds me of home cooking. The portions are generous and the prices are very fair. My kids love the chicken wings and I appreciate the healthy options available.')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Grace Okoro</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Fresh ingredients, great taste, and reasonable prices. Highly recommend..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('David Uche', '⭐⭐⭐⭐⭐', 'The fish tacos are incredible! Perfect seasoning and fresh ingredients every time. I am a foodie and quite picky about my meals, but this place never disappoints. The fish is always fresh, the vegetables are crisp, and the combination of flavors is outstanding. The presentation is also beautiful. This is definitely my new favorite spot for Mexican food in Lagos!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">David Uche</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"The fish tacos are incredible! Perfect seasoning and fresh ingredients every time..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <!-- Duplicate set for seamless loop -->
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('John Adebayo', '⭐⭐⭐⭐⭐', 'Amazing food quality and super fast delivery! The pizza was still hot when it arrived. I ordered the Margherita pizza last night and it exceeded my expectations. The crust was perfectly crispy, the cheese was fresh, and the basil added the perfect touch. The delivery guy was also very polite and professional. Will definitely order again!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">John Adebayo</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Amazing food quality and super fast delivery! The pizza was still hot when it arrived..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Sarah Okonkwo', '⭐⭐⭐⭐⭐', 'Best restaurant in Lagos! Their pasta is absolutely delicious and the service is excellent. I have been a regular customer for over a year now and they never disappoint. The seafood pasta is my favorite - fresh ingredients, perfect seasoning, and generous portions. The staff is always friendly and the delivery is consistently fast. Highly recommend to anyone looking for quality food!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Sarah Okonkwo</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Best restaurant in Lagos! Their pasta is absolutely delicious and the service is excellent..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Michael Eze', '⭐⭐⭐⭐⭐', 'I order from here weekly. The burgers are fantastic and delivery is always on time! As a busy professional, I rely on City Base Grill for my lunch breaks. The classic burger is my go-to - juicy patty, fresh vegetables, and the perfect amount of sauce. The consistency in quality and timing is what keeps me coming back. Never had a bad experience!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Michael Eze</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"I order from here weekly. The burgers are fantastic and delivery is always on time..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('Grace Okoro', '⭐⭐⭐⭐⭐', 'Fresh ingredients, great taste, and reasonable prices. Highly recommend! I discovered this restaurant through a friend and it has become my family favorite. The jollof rice is authentic and reminds me of home cooking. The portions are generous and the prices are very fair. My kids love the chicken wings and I appreciate the healthy options available.')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">Grace Okoro</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"Fresh ingredients, great taste, and reasonable prices. Highly recommend..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                    
+                    <div class="slider-item bg-white text-blue-900 p-4 rounded-lg shadow-lg w-80 cursor-pointer hover:shadow-xl transition-all duration-300 transform hover:scale-105" onclick="showFullReview('David Uche', '⭐⭐⭐⭐⭐', 'The fish tacos are incredible! Perfect seasoning and fresh ingredients every time. I am a foodie and quite picky about my meals, but this place never disappoints. The fish is always fresh, the vegetables are crisp, and the combination of flavors is outstanding. The presentation is also beautiful. This is definitely my new favorite spot for Mexican food in Lagos!')">
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face" 
+                                 alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h5 class="font-semibold">David Uche</h5>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 line-clamp-2">"The fish tacos are incredible! Perfect seasoning and fresh ingredients every time..." <span class="text-blue-600 font-medium">Click to read more</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-8">
+        <div class="container-custom">
+            <div class="text-center">
+                <p class="text-blue-200">&copy; 2024 City Base Grill. All rights reserved. Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu data with Naira prices
+        const menuItems = [
+            {
+                id: 1,
+                name: "Margherita Pizza",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=250&fit=crop&crop=center",
+                description: "Fresh tomatoes, mozzarella, and basil",
+                category: "Pizza"
+            },
+            {
+                id: 2,
+                name: "Classic Burger",
+                price: 3200,
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=250&fit=crop&crop=center",
+                description: "Beef patty with lettuce, tomato, and cheese",
+                category: "Burgers"
+            },
+            {
+                id: 3,
+                name: "Chicken Shawarma",
+                price: 2800,
+                image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400&h=250&fit=crop&crop=center",
+                description: "Grilled chicken wrapped in pita with vegetables and sauce",
+                category: "Shawarma"
+            },
+            {
+                id: 4,
+                name: "Beef Shawarma",
+                price: 3200,
+                image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=250&fit=crop&crop=center",
+                description: "Tender beef strips wrapped in pita with fresh vegetables",
+                category: "Shawarma"
+            },
+            {
+                id: 5,
+                name: "Jollof Rice & Chicken",
+                price: 3800,
+                image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&h=250&fit=crop&crop=center",
+                description: "Spicy Nigerian jollof rice with grilled chicken",
+                category: "Nigerian"
+            },
+            {
+                id: 6,
+                name: "Chicken Pasta",
+                price: 4800,
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=250&fit=crop&crop=center",
+                description: "Creamy pasta with grilled chicken",
+                category: "Pasta"
+            },
+            {
+                id: 7,
+                name: "Grilled Tilapia",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=250&fit=crop&crop=center",
+                description: "Whole grilled tilapia with spices",
+                category: "Grilled"
+            },
+            {
+                id: 8,
+                name: "Fresh Fruit Smoothie",
+                price: 1800,
+                image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=250&fit=crop&crop=center",
+                description: "Mixed tropical fruits blended fresh",
+                category: "Drinks"
+            }
+        ];
+
+        // Delivery riders data - Starting with existing riders
+        let deliveryRiders = [
+            {
+                id: 1,
+                name: "Ahmed Musa",
+                phone: "+234 803 456 7890",
+                vehicle: "Motorcycle",
+                license: "LIC001234",
+                status: "available",
+                deliveries: 45,
+                rating: 4.8
+            },
+            {
+                id: 2,
+                name: "Grace Okafor",
+                phone: "+234 805 123 4567",
+                vehicle: "Scooter",
+                license: "LIC005678",
+                status: "available",
+                deliveries: 32,
+                rating: 4.9
+            },
+            {
+                id: 3,
+                name: "David Adebayo",
+                phone: "+234 807 890 1234",
+                vehicle: "Motorcycle",
+                license: "LIC009012",
+                status: "available",
+                deliveries: 28,
+                rating: 4.7
+            },
+            {
+                id: 4,
+                name: "Fatima Ibrahim",
+                phone: "+234 809 345 6789",
+                vehicle: "Bicycle",
+                license: "LIC003456",
+                status: "offline",
+                deliveries: 15,
+                rating: 5.0
+            }
+        ];
+        let nextRiderId = 5;
+        
+        // Order management
+        let orders = [];
+        let nextOrderId = 1;
+        
+        // Real-time updates interval
+        let realTimeInterval;
+
+        // Cart functionality
+        let cart = [];
+        let cartTotal = 0;
+        let currentSection = 'home';
+
+        // Show section
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('[id$="-section"]').forEach(el => el.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+            currentSection = section;
+            
+
+        }
+
+        // Initialize menu
+        function initializeMenu() {
+            displayMenuItems(menuItems);
+        }
+
+        // Display menu items
+        function displayMenuItems(items) {
+            const menuContainer = document.getElementById('menu-items');
+            menuContainer.innerHTML = items.map(item => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden food-card cursor-pointer" data-category="${item.category}" onclick="showFoodDetail(${item.id})">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-40 object-contain bg-gray-50 food-image">
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-blue-900">${item.name}</h4>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">${item.category}</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">${item.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-900">₦${item.price.toLocaleString()}</span>
+                            <button onclick="event.stopPropagation(); addToCart(${item.id})" class="btn-primary text-white px-4 py-2 rounded-lg text-sm transform hover:scale-105 glow-effect">
+                                🛒 Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-blue-900 bg-opacity-0 hover:bg-opacity-10 transition-all duration-300 flex items-center justify-center opacity-0 hover:opacity-100">
+                        <span class="text-white font-semibold bg-blue-900 px-4 py-2 rounded-lg">Click to view details</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter menu by category
+        function filterMenu(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-900', 'text-white');
+                btn.classList.add('bg-white', 'text-blue-900', 'border', 'border-blue-900');
+            });
+            
+            event.target.classList.add('active', 'bg-blue-900', 'text-white');
+            event.target.classList.remove('bg-white', 'text-blue-900', 'border', 'border-blue-900');
+            
+            // Filter items
+            if (category === 'all') {
+                displayMenuItems(menuItems);
+            } else {
+                const filteredItems = menuItems.filter(item => item.category === category);
+                displayMenuItems(filteredItems);
+            }
+        }
+
+        // Add to cart
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            
+            // Show success feedback
+            showNotification(`${item.name} added to cart! 🎉`);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = `${totalItems} items`;
+            
+            cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const cartItems = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-4">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="flex justify-between items-center py-2 border-b hover:bg-gray-50 rounded-lg px-2 transition-colors cursor-pointer" onclick="showFoodDetail(${item.id})">
+                        <div class="flex-1">
+                            <span class="font-medium text-sm text-blue-900 hover:text-blue-700">${item.name}</span>
+                            <span class="text-gray-500 ml-2">x${item.quantity}</span>
+                            ${item.extras && item.extras.length > 0 ? `
+                                <p class="text-xs text-green-600 mt-1">+ ${item.extras.map(e => e.name).join(', ')}</p>
+                            ` : ''}
+                            <p class="text-xs text-gray-400 mt-1">Click to view details</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm font-medium">₦${(item.price * item.quantity).toLocaleString()}</span>
+                            <button onclick="event.stopPropagation(); removeFromCartByIndex(${index})" class="text-red-500 hover:text-red-700 text-lg hover:bg-red-100 w-6 h-6 rounded-full flex items-center justify-center">×</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('cart-total').textContent = cartTotal.toLocaleString();
+        }
+
+        // Remove from cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartDisplay();
+        }
+
+        // Remove from cart by index (for custom items with extras)
+        function removeFromCartByIndex(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        // Toggle cart modal
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            toggleCart();
+            
+            // Update checkout summary
+            const checkoutSummary = document.getElementById('checkout-summary');
+            checkoutSummary.innerHTML = cart.map(item => `
+                <div class="mb-2">
+                    <div class="flex justify-between">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>₦${(item.price * item.quantity).toLocaleString()}</span>
+                    </div>
+                    ${item.extras && item.extras.length > 0 ? `
+                        <div class="text-xs text-green-600 ml-2">
+                            + ${item.extras.map(e => `${e.name} (+₦${e.price})`).join(', ')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            document.getElementById('checkout-total').textContent = cartTotal.toLocaleString();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        // Close checkout
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        // Handle checkout form submission
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Check if bank transfer is selected and receipt is required
+            const bankTransfer = document.querySelector('input[value="bank-transfer"]');
+            const receiptUpload = document.getElementById('receipt-upload');
+            
+            if (bankTransfer.checked && !receiptUpload.files[0]) {
+                alert('Please upload your payment receipt to proceed with bank transfer.');
+                return;
+            }
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const customerName = formData.get('name') || e.target.querySelector('input[type="text"]').value;
+            const customerPhone = formData.get('phone') || e.target.querySelector('input[type="tel"]').value;
+            const deliveryAddress = formData.get('address') || e.target.querySelector('textarea').value;
+            const paymentMethod = formData.get('payment');
+            
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '🚚 Processing Order...';
+            submitBtn.disabled = true;
+            
+            // Create new order
+            const newOrder = {
+                id: nextOrderId++,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                deliveryAddress: deliveryAddress,
+                paymentMethod: paymentMethod,
+                items: [...cart],
+                total: cartTotal,
+                status: 'pending',
+                orderTime: new Date(),
+                riderId: null,
+                estimatedDelivery: new Date(Date.now() + 30 * 60000) // 30 minutes from now
+            };
+            
+            // Prepare order data for Google Sheets
+            const orderData = {
+                timestamp: new Date().toISOString(),
+                orderId: newOrder.id,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                deliveryAddress: deliveryAddress,
+                paymentMethod: paymentMethod === 'bank-transfer' ? 'Bank Transfer' : 'Pay on Delivery',
+                items: cart.map(item => ({
+                    name: item.name,
+                    quantity: item.quantity,
+                    price: item.price,
+                    extras: item.extras || []
+                })),
+                itemsText: cart.map(item => {
+                    let itemText = `${item.name} x${item.quantity} - ₦${(item.price * item.quantity).toLocaleString()}`;
+                    if (item.extras && item.extras.length > 0) {
+                        itemText += ` (+ ${item.extras.map(e => e.name).join(', ')})`;
+                    }
+                    return itemText;
+                }).join('; '),
+                total: cartTotal,
+                status: 'pending',
+                type: 'order'
+            };
+            
+            try {
+                // Submit order to Google Sheets
+                await submitOrderToSheets(orderData);
+                
+                orders.push(newOrder);
+                
+                // Get available rider
+                const availableRiders = deliveryRiders.filter(rider => rider.status === 'available');
+                
+                if (availableRiders.length === 0) {
+                    // No riders available - order stays pending
+                    showNotification('Order placed successfully! Waiting for available rider...');
+                    newOrder.status = 'waiting_for_rider';
+                } else {
+                    // Assign rider
+                    const assignedRider = availableRiders[Math.floor(Math.random() * availableRiders.length)];
+                    assignRiderToOrder(newOrder, assignedRider);
+                    showOrderConfirmation();
+                }
+                
+                // Update displays
+                updateOrdersDisplay();
+                updateRiderStats();
+                
+                // Close checkout modal
+                closeCheckout();
+                
+                // Clear cart
+                cart = [];
+                updateCartDisplay();
+                
+                showNotification(`Order #${newOrder.id} placed successfully! 🎉`);
+                
+            } catch (error) {
+                console.error('Order submission error:', error);
+                
+                // Still process order locally even if Google Sheets fails
+                orders.push(newOrder);
+                
+                const availableRiders = deliveryRiders.filter(rider => rider.status === 'available');
+                
+                if (availableRiders.length === 0) {
+                    showNotification('Order placed! (Note: There was an issue with our system, but your order is recorded)');
+                    newOrder.status = 'waiting_for_rider';
+                } else {
+                    const assignedRider = availableRiders[Math.floor(Math.random() * availableRiders.length)];
+                    assignRiderToOrder(newOrder, assignedRider);
+                    showOrderConfirmation();
+                }
+                
+                updateOrdersDisplay();
+                updateRiderStats();
+                closeCheckout();
+                cart = [];
+                updateCartDisplay();
+                
+                showNotification(`Order #${newOrder.id} placed! (System notification may be delayed) 📝`);
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Assign rider to order
+        function assignRiderToOrder(order, rider) {
+            order.riderId = rider.id;
+            order.status = 'assigned';
+            rider.status = 'busy';
+            rider.deliveries = (rider.deliveries || 0) + 1;
+            
+            // Simulate delivery process
+            setTimeout(() => {
+                order.status = 'preparing';
+                updateOrdersDisplay();
+            }, 2000);
+            
+            setTimeout(() => {
+                order.status = 'out_for_delivery';
+                updateOrdersDisplay();
+            }, 5000);
+            
+            setTimeout(() => {
+                order.status = 'delivered';
+                rider.status = 'available';
+                updateOrdersDisplay();
+                updateRiderStats();
+                
+                // Auto-assign to waiting orders
+                autoAssignWaitingOrders();
+            }, 15000);
+        }
+        
+        // Auto-assign waiting orders to available riders
+        function autoAssignWaitingOrders() {
+            const waitingOrders = orders.filter(order => order.status === 'waiting_for_rider');
+            const availableRiders = deliveryRiders.filter(rider => rider.status === 'available');
+            
+            waitingOrders.forEach((order, index) => {
+                if (availableRiders[index]) {
+                    assignRiderToOrder(order, availableRiders[index]);
+                    showNotification(`Order #${order.id} assigned to ${availableRiders[index].name}!`);
+                }
+            });
+        }
+        
+        // Add new rider
+        function addNewRider() {
+            const name = prompt('Enter rider name:');
+            if (!name) return;
+            
+            const phone = prompt('Enter rider phone:');
+            if (!phone) return;
+            
+            const vehicle = prompt('Enter vehicle type (Motorcycle/Bicycle/Car/Scooter):') || 'Motorcycle';
+            const license = prompt('Enter license number:') || `LIC${nextRiderId}${Math.floor(Math.random() * 1000)}`;
+            
+            const newRider = {
+                id: nextRiderId++,
+                name: name,
+                phone: phone,
+                vehicle: vehicle,
+                license: license,
+                status: 'available',
+                deliveries: 0,
+                rating: 5.0
+            };
+            
+            deliveryRiders.push(newRider);
+            displayRiders();
+            updateRiderStats();
+            autoAssignWaitingOrders();
+            
+            showNotification(`Rider ${name} added successfully! 🚚`);
+        }
+        
+        // Remove rider
+        function removeRider(riderId) {
+            const rider = deliveryRiders.find(r => r.id === riderId);
+            if (!rider) return;
+            
+            if (rider.status === 'busy') {
+                alert('Cannot remove rider who is currently on delivery!');
+                return;
+            }
+            
+            if (confirm(`Remove rider ${rider.name}?`)) {
+                deliveryRiders = deliveryRiders.filter(r => r.id !== riderId);
+                displayRiders();
+                updateRiderStats();
+                showNotification(`Rider ${rider.name} removed.`);
+            }
+        }
+        
+        // Toggle rider status
+        function toggleRiderStatus(riderId) {
+            const rider = deliveryRiders.find(r => r.id === riderId);
+            if (!rider) return;
+            
+            if (rider.status === 'busy') {
+                alert('Cannot change status of rider on delivery!');
+                return;
+            }
+            
+            rider.status = rider.status === 'available' ? 'offline' : 'available';
+            displayRiders();
+            updateRiderStats();
+            
+            if (rider.status === 'available') {
+                autoAssignWaitingOrders();
+            }
+        }
+
+        // Show order confirmation
+        function showOrderConfirmation() {
+            const assignedRiderDiv = document.getElementById('assigned-rider');
+            assignedRiderDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">✓</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-green-600 mb-2">Order Received!</h4>
+                    <p class="text-gray-600 mb-4">We will contact you shortly.</p>
+                </div>
+            `;
+            
+            document.getElementById('rider-modal').classList.remove('hidden');
+        }
+
+        // Close rider modal
+        function closeRiderModal() {
+            document.getElementById('rider-modal').classList.add('hidden');
+        }
+
+        // Show full review
+        function showFullReview(name, rating, fullText) {
+            const reviewContent = document.getElementById('review-content');
+            reviewContent.innerHTML = `
+                <div class="text-center mb-4">
+                    <h4 class="font-semibold text-blue-900 text-lg">${name}</h4>
+                    <div class="text-yellow-500 text-xl mb-3">${rating}</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-700 leading-relaxed">"${fullText}"</p>
+                </div>
+            `;
+            document.getElementById('review-modal').classList.remove('hidden');
+        }
+
+        // Close review modal
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.add('hidden');
+        }
+
+        // Show food detail
+        function showFoodDetail(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            const extras = getExtrasForCategory(item.category);
+            
+            const foodDetailContent = document.getElementById('food-detail-content');
+            foodDetailContent.innerHTML = `
+                <div class="relative">
+                    <button onclick="closeFoodDetail()" class="absolute top-4 right-4 z-10 bg-white text-gray-600 hover:text-gray-800 w-8 h-8 rounded-full flex items-center justify-center shadow-lg text-xl">×</button>
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-64 object-contain bg-gray-50">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">${item.name}</h3>
+                        <span class="bg-white text-blue-900 px-3 py-1 rounded-full text-sm font-medium">${item.category}</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-blue-900 mb-3">Base Ingredients</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${getIngredients(item.category).map(ingredient => 
+                                `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${ingredient}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    ${extras.length > 0 ? `
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-blue-900 mb-3">🍽️ Customize Your Order</h4>
+                        <div class="space-y-3 max-h-48 overflow-y-auto">
+                            ${extras.map(extra => `
+                                <label class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <div class="flex items-center space-x-3">
+                                        <input type="checkbox" class="extra-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" 
+                                               data-name="${extra.name}" data-price="${extra.price}" onchange="updateCustomPrice(${item.id})">
+                                        <div>
+                                            <span class="font-medium text-gray-900">${extra.name}</span>
+                                            <p class="text-sm text-gray-500">${extra.description}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-blue-900 font-semibold">+₦${extra.price.toLocaleString()}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="flex items-center justify-between pt-4 border-t">
+                        <div>
+                            <span id="custom-price-${item.id}" class="text-2xl font-bold text-blue-900">₦${item.price.toLocaleString()}</span>
+                            <p class="text-gray-500 text-sm">Delivery: 25-35 mins</p>
+                            <p id="extras-summary-${item.id}" class="text-xs text-gray-400 mt-1"></p>
+                        </div>
+                        <button onclick="addCustomItemToCart(${item.id}); closeFoodDetail();" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold transform hover:scale-105 glow-effect">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('food-detail-modal').classList.remove('hidden');
+        }
+
+        // Close food detail modal
+        function closeFoodDetail() {
+            document.getElementById('food-detail-modal').classList.add('hidden');
+        }
+
+        // Get ingredients based on category
+        function getIngredients(category) {
+            const ingredientMap = {
+                'Pizza': ['Tomato Sauce', 'Mozzarella Cheese', 'Fresh Basil', 'Olive Oil', 'Pizza Dough'],
+                'Burgers': ['Beef Patty', 'Lettuce', 'Tomato', 'Onion', 'Cheese', 'Burger Bun'],
+                'Shawarma': ['Pita Bread', 'Grilled Meat', 'Vegetables', 'Tahini Sauce', 'Pickles', 'Onions'],
+                'Pasta': ['Pasta', 'Garlic', 'Olive Oil', 'Parmesan', 'Fresh Herbs'],
+                'Nigerian': ['Rice', 'Tomatoes', 'Peppers', 'Onions', 'Spices', 'Palm Oil'],
+                'Grilled': ['Fresh Fish/Meat', 'Spices', 'Herbs', 'Lemon', 'Olive Oil'],
+                'Desserts': ['Flour', 'Sugar', 'Eggs', 'Butter', 'Vanilla'],
+                'Drinks': ['Fresh Fruits', 'Natural Sweeteners', 'Ice', 'Mint'],
+                'Salads': ['Mixed Greens', 'Vegetables', 'Dressing', 'Croutons'],
+                'Mexican': ['Tortilla', 'Fresh Fish', 'Salsa', 'Avocado', 'Lime']
+            };
+            
+            return ingredientMap[category] || ['Fresh Ingredients', 'Quality Spices', 'Natural Flavors'];
+        }
+
+        // Get extras/add-ons for each category
+        function getExtrasForCategory(category) {
+            const extrasMap = {
+                'Pizza': [
+                    { name: 'Extra Cheese', price: 500, description: 'Double mozzarella cheese' },
+                    { name: 'Pepperoni', price: 800, description: 'Spicy pepperoni slices' },
+                    { name: 'Mushrooms', price: 400, description: 'Fresh button mushrooms' },
+                    { name: 'Bell Peppers', price: 300, description: 'Colorful bell peppers' },
+                    { name: 'Olives', price: 350, description: 'Black and green olives' },
+                    { name: 'Extra Large Size', price: 1200, description: 'Upgrade to extra large' }
+                ],
+                'Burgers': [
+                    { name: 'Extra Patty', price: 1000, description: 'Double the meat' },
+                    { name: 'Bacon', price: 600, description: 'Crispy bacon strips' },
+                    { name: 'Avocado', price: 400, description: 'Fresh sliced avocado' },
+                    { name: 'Fried Egg', price: 300, description: 'Sunny side up egg' },
+                    { name: 'Extra Cheese', price: 300, description: 'Additional cheese slice' },
+                    { name: 'Fries Upgrade', price: 800, description: 'Add crispy fries' }
+                ],
+                'Shawarma': [
+                    { name: 'Extra Meat', price: 800, description: 'Double portion of meat' },
+                    { name: 'Extra Sauce', price: 200, description: 'Additional garlic/chili sauce' },
+                    { name: 'Cheese', price: 300, description: 'Melted cheese' },
+                    { name: 'Fries Inside', price: 400, description: 'Crispy fries in shawarma' },
+                    { name: 'Large Size', price: 600, description: 'Bigger portion' },
+                    { name: 'Drink Combo', price: 500, description: 'Add soft drink' }
+                ],
+                'Pasta': [
+                    { name: 'Extra Chicken', price: 1000, description: 'Additional grilled chicken' },
+                    { name: 'Shrimp', price: 1500, description: 'Fresh grilled shrimp' },
+                    { name: 'Extra Cheese', price: 400, description: 'More parmesan cheese' },
+                    { name: 'Garlic Bread', price: 600, description: 'Toasted garlic bread' },
+                    { name: 'Mushrooms', price: 500, description: 'Sautéed mushrooms' },
+                    { name: 'Large Portion', price: 800, description: 'Extra serving size' }
+                ],
+                'Nigerian': [
+                    { name: 'Extra Chicken', price: 1200, description: 'Additional chicken piece' },
+                    { name: 'Fish', price: 1000, description: 'Grilled fish portion' },
+                    { name: 'Beef', price: 800, description: 'Tender beef chunks' },
+                    { name: 'Plantain', price: 400, description: 'Fried sweet plantain' },
+                    { name: 'Coleslaw', price: 300, description: 'Fresh coleslaw salad' },
+                    { name: 'Extra Rice', price: 500, description: 'Additional rice portion' }
+                ],
+                'Grilled': [
+                    { name: 'Extra Seasoning', price: 200, description: 'Special spice blend' },
+                    { name: 'Grilled Vegetables', price: 600, description: 'Mixed grilled veggies' },
+                    { name: 'Rice Side', price: 800, description: 'Jollof or white rice' },
+                    { name: 'Yam Fries', price: 500, description: 'Crispy yam fries' },
+                    { name: 'Pepper Sauce', price: 300, description: 'Spicy pepper sauce' },
+                    { name: 'Large Size', price: 1000, description: 'Bigger fish/meat portion' }
+                ],
+                'Drinks': [
+                    { name: 'Large Size', price: 300, description: 'Upgrade to large cup' },
+                    { name: 'Extra Fruit', price: 400, description: 'Additional fruit blend' },
+                    { name: 'Protein Boost', price: 600, description: 'Add protein powder' },
+                    { name: 'Honey', price: 200, description: 'Natural honey sweetener' },
+                    { name: 'Ice Cream Scoop', price: 500, description: 'Vanilla ice cream' }
+                ]
+            };
+            
+            return extrasMap[category] || [];
+        }
+
+        // Update price when extras are selected
+        function updateCustomPrice(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            const checkboxes = document.querySelectorAll('.extra-checkbox:checked');
+            let extrasCost = 0;
+            let selectedExtras = [];
+            
+            checkboxes.forEach(checkbox => {
+                const price = parseInt(checkbox.dataset.price);
+                const name = checkbox.dataset.name;
+                extrasCost += price;
+                selectedExtras.push(name);
+            });
+            
+            const totalPrice = item.price + extrasCost;
+            
+            // Update price display
+            const priceElement = document.getElementById(`custom-price-${itemId}`);
+            if (priceElement) {
+                priceElement.textContent = `₦${totalPrice.toLocaleString()}`;
+            }
+            
+            // Update extras summary
+            const summaryElement = document.getElementById(`extras-summary-${itemId}`);
+            if (summaryElement) {
+                if (selectedExtras.length > 0) {
+                    summaryElement.textContent = `Extras: ${selectedExtras.join(', ')} (+₦${extrasCost.toLocaleString()})`;
+                } else {
+                    summaryElement.textContent = '';
+                }
+            }
+        }
+
+        // Add custom item to cart with selected extras
+        function addCustomItemToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            const checkboxes = document.querySelectorAll('.extra-checkbox:checked');
+            let extrasCost = 0;
+            let selectedExtras = [];
+            
+            checkboxes.forEach(checkbox => {
+                const price = parseInt(checkbox.dataset.price);
+                const name = checkbox.dataset.name;
+                extrasCost += price;
+                selectedExtras.push({ name, price });
+            });
+            
+            const customItem = {
+                ...item,
+                customPrice: item.price + extrasCost,
+                extras: selectedExtras,
+                customId: `${item.id}-${Date.now()}` // Unique ID for custom items
+            };
+            
+            // Check if exact same customization exists in cart
+            const existingItem = cart.find(cartItem => 
+                cartItem.id === itemId && 
+                JSON.stringify(cartItem.extras || []) === JSON.stringify(selectedExtras)
+            );
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ 
+                    ...customItem, 
+                    quantity: 1,
+                    price: customItem.customPrice // Override price for cart calculations
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show success feedback with extras
+            let message = `${item.name} added to cart! 🎉`;
+            if (selectedExtras.length > 0) {
+                message += ` (with ${selectedExtras.map(e => e.name).join(', ')})`;
+            }
+            showNotification(message);
+        }
+
+
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Toggle payment details
+        function togglePaymentDetails() {
+            const bankDetails = document.getElementById('bank-details');
+            const bankTransfer = document.querySelector('input[value="bank-transfer"]');
+            
+            if (bankTransfer.checked) {
+                bankDetails.classList.remove('hidden');
+            } else {
+                bankDetails.classList.add('hidden');
+            }
+        }
+
+        // Handle receipt upload
+        function handleReceiptUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Check file size (5MB limit)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+            
+            // Check file type
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please upload only PNG, JPG, or PDF files');
+                return;
+            }
+            
+            // Show preview
+            const uploadArea = document.getElementById('upload-area');
+            const receiptPreview = document.getElementById('receipt-preview');
+            const receiptName = document.getElementById('receipt-name');
+            
+            uploadArea.classList.add('hidden');
+            receiptPreview.classList.remove('hidden');
+            receiptName.textContent = file.name;
+        }
+
+        // Remove receipt
+        function removeReceipt() {
+            const uploadArea = document.getElementById('upload-area');
+            const receiptPreview = document.getElementById('receipt-preview');
+            const receiptUpload = document.getElementById('receipt-upload');
+            
+            uploadArea.classList.remove('hidden');
+            receiptPreview.classList.add('hidden');
+            receiptUpload.value = '';
+        }
+
+
+
+        // Update orders display
+        function updateOrdersDisplay() {
+            const ordersList = document.getElementById('orders-list');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="text-gray-400 text-4xl mb-4">📋</div>
+                        <h4 class="text-lg font-semibold text-gray-600 mb-2">No Orders Yet</h4>
+                        <p class="text-gray-500">Orders will appear here when customers place them</p>
+                    </div>
+                `;
+            } else {
+                ordersList.innerHTML = orders.slice().reverse().map(order => {
+                    const statusColors = {
+                        'pending': 'bg-gray-100 text-gray-800',
+                        'waiting_for_rider': 'bg-yellow-100 text-yellow-800',
+                        'assigned': 'bg-blue-100 text-blue-800',
+                        'preparing': 'bg-orange-100 text-orange-800',
+                        'out_for_delivery': 'bg-purple-100 text-purple-800',
+                        'delivered': 'bg-green-100 text-green-800'
+                    };
+                    
+                    const statusLabels = {
+                        'pending': 'Pending',
+                        'waiting_for_rider': 'Waiting for Rider',
+                        'assigned': 'Assigned',
+                        'preparing': 'Preparing',
+                        'out_for_delivery': 'Out for Delivery',
+                        'delivered': 'Delivered'
+                    };
+                    
+                    const rider = order.riderId ? deliveryRiders.find(r => r.id === order.riderId) : null;
+                    
+                    return `
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Order #${order.id}</h5>
+                                    <p class="text-sm text-gray-500">${order.customerName} • ${order.customerPhone}</p>
+                                    <p class="text-xs text-gray-400">${order.orderTime.toLocaleString()}</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium ${statusColors[order.status]}">
+                                    ${statusLabels[order.status]}
+                                </span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <p class="text-sm text-gray-600 mb-2"><strong>Items:</strong></p>
+                                <div class="text-xs text-gray-500 space-y-1">
+                                    ${order.items.map(item => `
+                                        <div class="flex justify-between">
+                                            <span>${item.name} x${item.quantity}</span>
+                                            <span>₦${(item.price * item.quantity).toLocaleString()}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="border-t pt-2 mt-2">
+                                    <div class="flex justify-between font-semibold text-sm">
+                                        <span>Total:</span>
+                                        <span>₦${order.total.toLocaleString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-xs text-gray-500 mb-3">
+                                <p><strong>Address:</strong> ${order.deliveryAddress}</p>
+                                <p><strong>Payment:</strong> ${order.paymentMethod === 'bank-transfer' ? 'Bank Transfer' : 'Pay on Delivery'}</p>
+                                ${rider ? `<p><strong>Rider:</strong> ${rider.name} (${rider.phone})</p>` : ''}
+                            </div>
+                            
+                            <div class="flex justify-between items-center pt-3 border-t">
+                                <div class="text-xs text-gray-400">
+                                    Est. Delivery: ${order.estimatedDelivery.toLocaleTimeString()}
+                                </div>
+                                <div class="flex space-x-2">
+                                    <a href="tel:${order.customerPhone}" class="bg-green-500 text-white px-3 py-1 rounded text-xs hover:bg-green-600 transition-colors">
+                                        📞 Customer
+                                    </a>
+                                    ${rider ? `
+                                        <a href="tel:${rider.phone}" class="bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600 transition-colors">
+                                            📞 Rider
+                                        </a>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            // Update order statistics
+            updateOrderStats();
+            
+            // Update tab counts
+            document.getElementById('orders-count').textContent = orders.length;
+        }
+        
+        // Update order statistics
+        function updateOrderStats() {
+            const totalOrders = orders.length;
+            const pendingOrders = orders.filter(o => o.status === 'pending' || o.status === 'waiting_for_rider').length;
+            const preparingOrders = orders.filter(o => o.status === 'preparing' || o.status === 'assigned').length;
+            const deliveryOrders = orders.filter(o => o.status === 'out_for_delivery').length;
+            const deliveredOrders = orders.filter(o => o.status === 'delivered').length;
+            
+            document.getElementById('total-orders').textContent = totalOrders;
+            document.getElementById('pending-orders').textContent = pendingOrders;
+            document.getElementById('preparing-orders').textContent = preparingOrders;
+            document.getElementById('delivery-orders').textContent = deliveryOrders;
+            document.getElementById('delivered-orders').textContent = deliveredOrders;
+        }
+        
+        // Clear all orders
+        function clearAllOrders() {
+            if (orders.length === 0) {
+                alert('No orders to clear!');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear all orders? This cannot be undone.')) {
+                orders = [];
+                nextOrderId = 1;
+                updateOrdersDisplay();
+                showNotification('All orders cleared! 🗑️');
+            }
+        }
+
+        // Contact tab management
+        function showContactTab(tab) {
+            const contactTab = document.getElementById('contact-tab');
+            const ordersTab = document.getElementById('orders-tab');
+            const ridersTab = document.getElementById('riders-tab');
+            const contactInfoTab = document.getElementById('contact-info-tab');
+            const ordersManagementTab = document.getElementById('orders-management-tab');
+            const ridersManagementTab = document.getElementById('riders-management-tab');
+            
+            // Reset all tabs
+            [contactTab, ordersTab, ridersTab].forEach(tabBtn => {
+                tabBtn.classList.remove('bg-blue-900', 'text-white');
+                tabBtn.classList.add('text-blue-900', 'hover:bg-blue-50');
+            });
+            
+            // Hide all tab contents
+            [contactInfoTab, ordersManagementTab, ridersManagementTab].forEach(tabContent => {
+                tabContent.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            if (tab === 'contact') {
+                contactTab.classList.add('bg-blue-900', 'text-white');
+                contactTab.classList.remove('text-blue-900', 'hover:bg-blue-50');
+                contactInfoTab.classList.remove('hidden');
+            } else if (tab === 'orders') {
+                ordersTab.classList.add('bg-blue-900', 'text-white');
+                ordersTab.classList.remove('text-blue-900', 'hover:bg-blue-50');
+                ordersManagementTab.classList.remove('hidden');
+                updateOrdersDisplay();
+            } else if (tab === 'riders') {
+                ridersTab.classList.add('bg-blue-900', 'text-white');
+                ridersTab.classList.remove('text-blue-900', 'hover:bg-blue-50');
+                ridersManagementTab.classList.remove('hidden');
+                displayRiders();
+                updateRiderStats();
+            }
+        }
+
+        // Display riders
+        function displayRiders() {
+            const ridersList = document.getElementById('riders-list');
+            
+            if (deliveryRiders.length === 0) {
+                ridersList.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <div class="text-gray-400 text-4xl mb-4">🚚</div>
+                        <h4 class="text-lg font-semibold text-gray-600 mb-2">No Riders Yet</h4>
+                        <p class="text-gray-500 mb-4">Add your first delivery rider to start accepting orders</p>
+                        <button onclick="addNewRider()" class="bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors font-semibold">
+                            ➕ Add First Rider
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            ridersList.innerHTML = deliveryRiders.map(rider => {
+                const statusColor = {
+                    'available': 'bg-green-100 text-green-800',
+                    'busy': 'bg-yellow-100 text-yellow-800',
+                    'offline': 'bg-red-100 text-red-800'
+                };
+                
+                const statusIcon = {
+                    'available': '🟢',
+                    'busy': '🟡',
+                    'offline': '🔴'
+                };
+                
+                const vehicleIcon = {
+                    'Motorcycle': '🏍️',
+                    'Bicycle': '🚲',
+                    'Car': '🚗',
+                    'Scooter': '🛵'
+                };
+                
+                return `
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center text-white font-bold">
+                                    ${rider.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">${rider.name}</h5>
+                                    <p class="text-sm text-gray-500">${rider.phone}</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-1 rounded-full text-xs font-medium ${statusColor[rider.status]}">
+                                ${statusIcon[rider.status]} ${rider.status.charAt(0).toUpperCase() + rider.status.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Vehicle:</span>
+                                <span class="font-medium">${vehicleIcon[rider.vehicle]} ${rider.vehicle}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">License:</span>
+                                <span class="font-medium">${rider.license}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Deliveries:</span>
+                                <span class="font-medium">${rider.deliveries || 0}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Rating:</span>
+                                <span class="font-medium">⭐ ${rider.rating || 5.0}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between space-x-2">
+                                <a href="tel:${rider.phone}" class="bg-green-500 text-white px-3 py-2 rounded-lg text-xs hover:bg-green-600 transition-colors flex-1 text-center">
+                                    📞 Call
+                                </a>
+                                <button onclick="toggleRiderStatus(${rider.id})" class="bg-blue-500 text-white px-3 py-2 rounded-lg text-xs hover:bg-blue-600 transition-colors ${rider.status === 'busy' ? 'opacity-50 cursor-not-allowed' : ''}" ${rider.status === 'busy' ? 'disabled' : ''}>
+                                    ${rider.status === 'available' ? '⏸️' : '▶️'}
+                                </button>
+                                <button onclick="removeRider(${rider.id})" class="bg-red-500 text-white px-3 py-2 rounded-lg text-xs hover:bg-red-600 transition-colors ${rider.status === 'busy' ? 'opacity-50 cursor-not-allowed' : ''}" ${rider.status === 'busy' ? 'disabled' : ''}>
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update rider statistics
+        function updateRiderStats() {
+            const totalRiders = deliveryRiders.length;
+            const availableRiders = deliveryRiders.filter(r => r.status === 'available').length;
+            const busyRiders = deliveryRiders.filter(r => r.status === 'busy').length;
+            const offlineRiders = deliveryRiders.filter(r => r.status === 'offline').length;
+            
+            document.getElementById('total-riders').textContent = totalRiders;
+            document.getElementById('available-riders').textContent = availableRiders;
+            document.getElementById('busy-riders').textContent = busyRiders;
+            document.getElementById('offline-riders').textContent = offlineRiders;
+            
+            // Update tab count
+            document.getElementById('riders-count').textContent = totalRiders;
+        }
+        
+        // Start real-time updates
+        function startRealTimeUpdates() {
+            // Update displays every 5 seconds
+            realTimeInterval = setInterval(() => {
+                if (document.getElementById('orders-management-tab').classList.contains('hidden') === false) {
+                    updateOrdersDisplay();
+                }
+                if (document.getElementById('riders-management-tab').classList.contains('hidden') === false) {
+                    displayRiders();
+                    updateRiderStats();
+                }
+            }, 5000);
+        }
+        
+        // Stop real-time updates
+        function stopRealTimeUpdates() {
+            if (realTimeInterval) {
+                clearInterval(realTimeInterval);
+            }
+        }
+
+
+
+        // Google Apps Script URLs - Replace with your actual deployment URLs
+        const CONTACT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9UCCq8xjMyRV2sjVpMaOv25erWwS7uPmnLumfsqqqgxbygVrW5l6j7vDVudcicj3QUQ/exec';
+        const ORDER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQIO0A16sUAOkIx0yguBBQe2tz7SzpwCtGX4EL2Fxb_zKEDRo9bOIdxtC_y-blzFd4/exec';
+
+        // Submit contact form to Google Sheets
+        async function submitContactForm(formData) {
+            try {
+                const response = await fetch(CONTACT_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                return { success: true };
+            } catch (error) {
+                console.error('Error submitting contact form:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Submit order to Google Sheets
+        async function submitOrderToSheets(orderData) {
+            try {
+                const response = await fetch(ORDER_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                return { success: true };
+            } catch (error) {
+                console.error('Error submitting order:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Handle contact form submission
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = e.target.querySelector('input[type="text"]').value;
+            const email = e.target.querySelector('input[type="email"]').value;
+            const phone = e.target.querySelector('input[type="tel"]').value;
+            const subject = e.target.querySelector('select').value;
+            const message = e.target.querySelector('textarea').value;
+            
+            // Validate required fields
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '📤 Sending...';
+            submitBtn.disabled = true;
+            
+            // Prepare data for Google Sheets
+            const contactData = {
+                timestamp: new Date().toISOString(),
+                name: name,
+                email: email,
+                phone: phone || 'Not provided',
+                subject: subject,
+                message: message,
+                type: 'contact'
+            };
+            
+            try {
+                // Submit to Google Sheets
+                const result = await submitContactForm(contactData);
+                
+                if (result.success) {
+                    // Show success message
+                    showNotification(`Thank you ${name}! Your message has been sent successfully. We'll get back to you soon! 📧`);
+                    
+                    // Reset form
+                    e.target.reset();
+                } else {
+                    throw new Error('Failed to submit form');
+                }
+            } catch (error) {
+                console.error('Contact form error:', error);
+                
+                // Fallback to mailto
+                const emailSubject = encodeURIComponent(`Contact Form: ${subject}`);
+                const emailBody = encodeURIComponent(`
+Name: ${name}
+Email: ${email}
+Phone: ${phone || 'Not provided'}
+Subject: ${subject}
+
+Message:
+${message}
+
+---
+Sent from City Base Grill contact form
+                `);
+                
+                const mailtoLink = `mailto:info@citybasegrill.ng?subject=${emailSubject}&body=${emailBody}`;
+                window.location.href = mailtoLink;
+                
+                showNotification(`Opening your email client as backup. Please send the message manually. 📧`);
+            } finally {
+                // Reset button
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1000);
+            }
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMenu();
+            updateCartDisplay();
+            updateRiderStats();
+            updateOrdersDisplay();
+            startRealTimeUpdates();
+        });
+        
+        // Clean up on page unload
+        window.addEventListener('beforeunload', function() {
+            stopRealTimeUpdates();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971c72e1b7e73627',t:'MTc1NTYzNTg0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
